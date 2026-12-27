@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import { checks } from "../lib/checks.js";
+---
+<Base title="Checks · LazyDroidHostDemo" page="checks">
+  <h1>Is this server doing its job?</h1>
+  <p class="lede">These run in your browser, against the server that sent this page.</p>
+  <p id="summary" role="status">Running…</p>
+  <ul id="results">
+    {checks.map(({ name }) => <li><span class="mark" aria-hidden="true">·</span><span>{name}<small></small></span></li>)}
+  </ul>
+  <noscript><p>The checks need JavaScript.</p></noscript>
+</Base>
+
+<script>
+  import { checks } from "../lib/checks.js";
+
+  const rows = document.querySelectorAll<HTMLLIElement>("#results li");
+  let failed = 0;
+  for (const [i, { run }] of checks.entries()) {
+    const row = rows[i];
+    const note = row.querySelector("small")!;
+    try {
+      const detail = await run(location.origin);
+      row.dataset.state = "ok";
+      note.textContent = detail ? `Passed: ${detail}` : "Passed";
+    } catch (error) {
+      failed++;
+      row.dataset.state = "bad";
+      note.textContent = `Failed: ${(error as Error).message}`;
+    }
+    row.querySelector(".mark")!.textContent = row.dataset.state === "ok" ? "✓" : "✗";
+  }
+  document.querySelector("#summary")!.textContent = failed
+    ? `${failed} of ${checks.length} checks failed.`
+    : `All ${checks.length} checks passed.`;
+</script>
+
+<style>
+  #summary { font-weight: 700; font-size: 20px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .mark { width: 1.2em; text-align: center; font-weight: 700; }
+  small { display: block; min-height: 1.6em; color: var(--muted); font-size: 15px; }
+  li[data-state="ok"] .mark { color: var(--ok); }
+  li[data-state="bad"] .mark, li[data-state="bad"] small { color: var(--bad); }
+</style>

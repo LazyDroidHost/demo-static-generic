@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { build } from "../lib/build.js";
+---
+<Base title="LazyDroidHostDemo" page="home">
+  <h1>This site is a GitHub release.</h1>
+  <p class="lede">
+    Every new version is built by GitHub Actions and attached to a release as <code>site.zip</code>.
+    LazyDroidHost, an Android app in development, will install each release on a phone and serve it from there.
+  </p>
+  <dl class="facts">
+    <div><dt>Version</dt><dd>{build.version}</dd></div>
+    <div><dt>Commit</dt><dd>{build.commit}</dd></div>
+    <div><dt>Built</dt><dd><time datetime={build.builtAt}>{build.builtAt.slice(0, 16).replace("T", " ")} UTC</time></dd></div>
+  </dl>
+  <p>
+    If the version above changes after a new release, the update worked.
+    The <a href="/checks/">Checks</a> page tests the server that sent you this page.
+  </p>
+</Base>

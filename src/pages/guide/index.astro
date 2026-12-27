@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Guide · LazyDroidHostDemo" page="guide">
+  <h1>Publish a new version</h1>
+  <p class="lede">Push a version tag. The release workflow does the rest.</p>
+  <h2>1. Tag it</h2>
+  <p><code>git tag v0.2.0 && git push origin v0.2.0</code></p>
+  <h2>2. The workflow builds it</h2>
+  <p>It builds the site, zips it, and publishes a release with <code>site.zip</code> and its checksum.</p>
+  <h2>3. The server picks it up</h2>
+  <p>The newest full release is the live one. Pre-releases, such as <code>v0.2.0-beta.1</code>, are not.</p>
+  <p><a href="/guide/nested/">A page one folder deeper</a>, to test nested addresses.</p>
+</Base>

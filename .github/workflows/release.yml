@@ -1,0 +1,48 @@
+# Push a tag to publish a release with the built site attached as site.zip:
+#   v1.0.0         -> full release, which LazyDroidHost installs
+#   v1.0.0-beta.1  -> pre-release, which it skips
+# Creating a release with a new tag on github.com works too: the zip is added to that release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+        env:
+          SITE_VERSION: ${{ github.ref_name }}
+      - run: npm run package
+      - name: Check the files in the zip
+        run: npm run test-package
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" release/site.zip release/SHA256SUMS.txt --clobber
+            exit
+          fi
+          flags=(--verify-tag --generate-notes --title "$GITHUB_REF_NAME")
+          case "$GITHUB_REF_NAME" in
+            *-*) flags+=(--prerelease) ;;
+          esac
+          # gh uploads the files to a draft and publishes it last, so nobody sees a release
+          # without its site.zip.
+          gh release create "$GITHUB_REF_NAME" release/site.zip release/SHA256SUMS.txt "${flags[@]}"

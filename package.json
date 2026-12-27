@@ -1,0 +1,19 @@
+{
+  "name": "lazy-droid-hosting-demo",
+  "private": true,
+  "description": "Demo Astro site that publishes itself as a site.zip on every GitHub release.",
+  "license": "0BSD",
+  "type": "module",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "package": "scripts/package.sh",
+    "test-package": "node scripts/test-package.mjs",
+    "check-host": "node scripts/check-host.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  }
+}
