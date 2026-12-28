@@ -1,5 +1,5 @@
 {
-  "name": "lazy-droid-hosting-demo",
+  "name": "demo-static-generic",
   "private": true,
   "description": "Demo Astro site that publishes itself as a site.zip on every GitHub release.",
   "license": "0BSD",

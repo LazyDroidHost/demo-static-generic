@@ -21,7 +21,7 @@ The [release workflow](.github/workflows/release.yml) builds the site and publis
 | `SHA256SUMS.txt` | Its checksum |
 
 The newest full release is always at
-`https://github.com/LazyDroidHost/lazy-droid-hosting-demo/releases/latest/download/site.zip`.
+`https://github.com/LazyDroidHost/demo-static-generic/releases/latest/download/site.zip`.
 A tag with a hyphen, such as `v0.2.0-beta.1`, becomes a pre-release, which isn't "latest".
 
 You can also create the release on github.com with a new tag. The workflow then adds the files to it a
