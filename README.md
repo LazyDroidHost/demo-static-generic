@@ -1,7 +1,7 @@
 # LazyDroidHostDemo
 
 A small [Astro](https://astro.build) site that publishes itself as a GitHub release. It is the demo and
-the test site for [LazyDroidHost](https://github.com/LazyDroidHost/lazy-droid-hosting), an Android app
+the test site for [LazyDroidHost](https://github.com/LazyDroidHost/lazy-droid-host), an Android app
 in development that will serve a website from a phone and install each new release by itself.
 
 You can use it as a starting point for your own site.
@@ -35,7 +35,7 @@ minute or so later.
 4. Push a `v*` tag.
 
 Any other static site generator works too, as long as the release has a `site.zip` that follows the
-[site package format](https://github.com/LazyDroidHost/lazy-droid-hosting/blob/main/docs/SITE-PACKAGE.md).
+[site package format](https://github.com/LazyDroidHost/lazy-droid-host/blob/main/docs/SITE-PACKAGE.md).
 
 ## Development
 
